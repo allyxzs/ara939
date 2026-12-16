@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: |
+          rustc --version
+          cargo --version
+      - name: Testes
+        run: cargo test
+      - name: Compilar release e conferir o gráfico byte a byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara939
+          ./bin/ara939 demo
+          ./bin/ara939 auditar exemplo/decisoes.json
+          ./bin/ara939 explicar 4
+          ./bin/ara939 replay 5
+          ./bin/ara939 grafico /tmp/grafico-939.svg
+          diff assets/grafico.svg /tmp/grafico-939.svg
