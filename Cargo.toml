@@ -1,0 +1,18 @@
+[package]
+name = "ara939"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 939 Auditoria de Agentes — decisões de agentes revisadas e explicadas, local e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara939"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara939"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
